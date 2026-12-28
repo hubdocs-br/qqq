@@ -75,7 +75,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 <body>
 <header>
 <h1>Mapa de compras em Ciudad del Este</h1>
-<p class="sub">30 lojas, áreas de risco e dicas. Toque num número no mapa para ver a loja. Funciona sem internet. <b>Mapa desenhado à mão, fora de escala: as posições são aproximadas.</b></p>
+<p class="sub">30 lojas, áreas de risco e dicas. Toque num número no mapa para ver a loja. Funciona sem internet. <b>Ruas e lojas do OpenStreetMap.</b> A maioria das lojas está no lugar certo; poucas são aproximadas (a ficha de cada loja diz).</p>
 <div class="legend">
 <span><i class="dot" style="background:var(--ok)"></i>Boa reputação</span>
 <span><i class="dot" style="background:var(--warn)"></i>Pouca informação — confira antes</span>
@@ -91,7 +91,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 <button id="zreset" aria-label="Ver mapa inteiro" style="font-size:15px">⤢</button>
 </div>
 <div id="sheet" role="dialog" aria-live="polite"></div>
-<div class="note">Arraste para mover. Use + e − para aproximar.</div>
+<div class="note">Arraste para mover. Use + e −. Mapa: © colaboradores do OpenStreetMap.</div>
 </div>
 
 <main class="wrap">
@@ -99,7 +99,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 <div class="stats">
 <div><span class="big" style="color:var(--ok)" id="cv">0</span><br>com boa reputação</div>
 <div><span class="big" style="color:var(--warn)" id="ca">0</span><br>confira antes de comprar</div>
-<div><span class="big" style="color:var(--red)">6</span><br>áreas de risco no mapa</div>
+<div><span class="big" style="color:var(--red)">7</span><br>áreas de risco no mapa</div>
 </div>
 <p class="small">Nenhuma loja tem segurança garantida. “Boa reputação” = loja grande, antiga e muito citada por guias, sem golpe encontrado nas notícias que pesquisei (28/12/2026).</p>
 </section>
@@ -113,7 +113,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 
 <section id="riscos">
 <h2>Onde tomar cuidado</h2>
-<p class="sub">Os 6 primeiros estão no mapa em vermelho. Os outros não têm local exato confirmado.</p>
+<p class="sub">Os marcados “No mapa” aparecem em vermelho ou laranja no mapa. Os outros não têm local exato confirmado.</p>
 <div class="risks" id="risklist"></div>
 </section>
 
@@ -186,65 +186,65 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 {
 /* ---------- dados ---------- */
 const S=[
-{n:1,name:"Shopping China",addr:"Av. Dr. Luis María Argaña, prédio próprio",cat:["Tecnologia","Perfumes","Casa"],l:"v",o:"PDF",p:[-25.5064,-54.6049],
+{n:1,name:"Shopping China",addr:"Av. Dr. Luis María Argaña, prédio próprio",cat:["Tecnologia","Perfumes","Casa"],l:"v",o:"PDF",p:[-25.51501,-54.6062],x:1,
 why:"Uma das 3 lojas mais citadas como confiáveis pelos guias. Prédio novo e enorme, aberto em dez/2025, perto da ponte.",
-warn:"Guias antigos dizem que ficava no 3º andar do Shopping Paris. Confira no Maps qual unidade está aberta."},
-{n:2,name:"Nissei",addr:"Av. Adrián Jara esq. Regimiento Piribebuy • Shopping Hijazi",cat:["Tecnologia","Fotografia","Perfumes"],l:"v",o:"PDF",p:[-25.5116,-54.6121],
+warn:"Guias antigos dizem que ficava dentro do Shopping Paris. O OpenStreetMap mostra o prédio na Av. Luis María Argaña, ao sul do Shopping Paris."},
+{n:2,name:"Nissei",addr:"Av. Adrián Jara esq. Regimiento Piribebuy • Shopping Hijazi",cat:["Tecnologia","Fotografia","Perfumes"],l:"v",o:"PDF",p:[-25.51106,-54.60959],x:1,
 why:"Loja tradicional, com lojas em todo o Paraguai. Muito citada como confiável. Boa para câmeras e Apple."},
-{n:3,name:"Cellshop",addr:"Av. Carlos Antonio López, quase esq. Monseñor Rodríguez (loja principal)",cat:["Tecnologia","Perfumes","Moda"],l:"v",o:"PDF",p:[-25.5093,-54.6110],
+{n:3,name:"Cellshop",addr:"Av. Carlos Antonio López, quase esq. Monseñor Rodríguez (loja principal)",cat:["Tecnologia","Perfumes","Moda"],l:"v",o:"PDF",p:[-25.51043,-54.61044],x:1,
 why:"A loja mais visitada da cidade (cerca de 10 mil clientes por dia, segundo guia). Uma das 3 mais citadas como confiáveis.",
-warn:"Seu PDF diz “Shopping Ibiza”, mas não achei esse nome. A empresa fica na Carlos Antonio López. Confirme no Maps."},
-{n:4,name:"Mega Eletrônicos",addr:"Av. Monseñor Rodríguez esq. Itá Yvaté • Ed. Sarah",cat:["Tecnologia","Áudio"],l:"v",o:"PDF",p:[-25.5101,-54.6081],
+warn:"Seu PDF diz “Shopping Ibiza”, mas não achei esse nome. O OpenStreetMap mostra a Cell Shop na Av. Carlos Antonio López."},
+{n:4,name:"Mega Eletrônicos",addr:"Av. Monseñor Rodríguez esq. Itá Yvaté • Ed. Sarah",cat:["Tecnologia","Áudio"],l:"v",o:"PDF",p:[-25.50986,-54.60877],x:1,
 why:"Citada por vários guias como uma das mais tradicionais e confiáveis.",warn:"Um guia diz que abre às 5h e fecha às 15h. Confirme o horário."},
-{n:5,name:"Atacado Connect",addr:"Av. Adrián Jara • Jebai Center, 3º andar",cat:["Games","Tecnologia"],l:"v",o:"PDF",p:[-25.5112,-54.6094],
+{n:5,name:"Atacado Connect",addr:"Av. Adrián Jara • Jebai Center, 3º andar",cat:["Games","Tecnologia"],l:"v",o:"PDF",p:[-25.51077,-54.61011],x:1,
 why:"Antiga “Atacado Games”, cerca de 30 anos no mercado.",
 warn:"Não confunda com a “Atacado da Fronteira”, fechada pela polícia em 01/12/2026 por suspeita de golpe."},
-{n:6,name:"Monalisa",addr:"Av. Monseñor Rodríguez, 654, esq. Carlos Antonio López",cat:["Perfumes","Moda","Luxo"],l:"v",o:"PDF",p:[-25.50996,-54.61054],x:1,
+{n:6,name:"Monalisa",addr:"Av. Monseñor Rodríguez, 654, esq. Carlos Antonio López",cat:["Perfumes","Moda","Luxo"],l:"v",o:"PDF",p:[-25.50999,-54.61054],x:1,
 why:"No mesmo endereço desde 1972. Uma das lojas mais tradicionais da cidade."},
-{n:7,name:"Macedonia",addr:"Av. Monseñor Rodríguez, 1018 (matriz)",cat:["Perfumes","Beleza"],l:"v",o:"PDF",p:[-25.5098,-54.6140],
+{n:7,name:"Macedonia",addr:"Av. Monseñor Rodríguez, 1018 (matriz)",cat:["Perfumes","Beleza"],l:"v",o:"PDF",p:[-25.5099,-54.6076],
 why:"Perfumaria citada pelos guias de compras."},
-{n:8,name:"New Zone",addr:"Av. Monseñor Rodríguez • Shopping del Este, último andar",cat:["Tecnologia","Beleza","Casa"],l:"v",o:"PDF",p:[-25.5098,-54.6059],
+{n:8,name:"New Zone",addr:"Av. Monseñor Rodríguez • Shopping del Este, último andar",cat:["Tecnologia","Beleza","Casa"],l:"v",o:"PDF",p:[-25.51018,-54.60542],x:1,
 why:"Indicada por guias e por viajantes ao lado de Nissei, Cellshop e Shopping China."},
-{n:9,name:"Madrid Center",addr:"Av. San Blás • Galeria San Blás",cat:["Tecnologia","Carro"],l:"v",o:"PDF",p:[-25.5089,-54.6100],
+{n:9,name:"Madrid Center",addr:"Av. San Blás • Galeria San Blás",cat:["Tecnologia","Carro"],l:"v",o:"PDF",p:[-25.50882,-54.61179],x:1,
 why:"Mais de 30 anos, uma das maiores distribuidoras de eletrônicos, segundo guia.",
-warn:"A Av. San Blás tem galerias com golpes registrados. Confira se você entrou na Madrid Center mesmo."},
-{n:10,name:"Visãovip",addr:"Av. Adrián Jara • Shopping Lai Lai, 4º andar",cat:["Tecnologia"],l:"a",o:"PDF",p:[-25.5114,-54.6107],
+warn:"O OpenStreetMap mostra 2 unidades (uma na Av. San Blás, outra perto da Casa Americana). A Av. San Blás tem galerias com golpes: confira se entrou na Madrid Center mesmo."},
+{n:10,name:"Visãovip",addr:"Av. Adrián Jara • Shopping Lai Lai, 4º andar",cat:["Tecnologia"],l:"a",o:"PDF",p:[-25.51093,-54.60907],x:1,
 why:"Empresa registrada; guia cita bom atendimento e garantia própria.",warn:"Não achei avaliações de clientes. Compare preço e teste tudo."},
-{n:11,name:"Icompy",addr:"Av. Adrián Jara • Shopping Lai Lai, 4º andar",cat:["Tecnologia"],l:"a",o:"PDF",p:[-25.5116,-54.6103],
+{n:11,name:"Icompy",addr:"Av. Adrián Jara • Shopping Lai Lai, 4º andar",cat:["Tecnologia"],l:"a",o:"PDF",p:[-25.51053,-54.60881],x:1,
 warn:"Não achei avaliações nem notícias sobre esta loja. Confira antes de comprar."},
-{n:12,name:"Pionner Shop",addr:"Av. Adrián Jara esq. Piribebuy • Shopping Vendôme, 3º andar",cat:["Perfumes","Beleza"],l:"a",o:"PDF",p:[-25.5119,-54.6116],
+{n:12,name:"Pionner Shop",addr:"Av. Adrián Jara esq. Piribebuy • Shopping Vendôme, 3º andar",cat:["Perfumes","Beleza"],l:"a",o:"PDF",p:[-25.51164,-54.60925],x:1,
 warn:"Não achei avaliações. Fica no Shopping Vendôme, que já teve lojas fechadas por golpe. Prefira perfumarias grandes."},
-{n:13,name:"SAX Department Store",addr:"Av. San Blás • Shopping SAX",cat:["Moda","Luxo","Perfumes"],l:"v",o:"PDF",p:[-25.5087,-54.6124],
+{n:13,name:"SAX Department Store",addr:"Av. San Blás • Shopping SAX",cat:["Moda","Luxo","Perfumes"],l:"v",o:"PDF",p:[-25.50899,-54.60739],x:1,
 why:"Loja de departamento de luxo. Marcas como Tory Burch listam a SAX como ponto oficial."},
-{n:14,name:"Mobile Zone",addr:"Jebai Center, 3º andar",cat:["Celulares","Tecnologia"],l:"a",o:"PDF",p:[-25.5110,-54.6090],
+{n:14,name:"Mobile Zone",addr:"Jebai Center, 3º andar",cat:["Celulares","Tecnologia"],l:"a",o:"PDF",p:[-25.51076,-54.60976],x:1,
 warn:"Não achei avaliações nem notícias. Para celular, prefira as lojas verdes."},
-{n:15,name:"Paris Store",addr:"Av. Luis María Argaña • Shopping Paris, 2º e 3º andar",cat:["Moda","Tecnologia","Casa"],l:"v",o:"PDF",p:[-25.5074,-54.6072],
+{n:15,name:"Paris Store",addr:"Av. Luis María Argaña • Shopping Paris, 2º e 3º andar",cat:["Moda","Tecnologia","Casa"],l:"v",o:"PDF",p:[-25.51353,-54.60629],x:1,
 why:"Dentro do Shopping Paris, o shopping mais moderno da cidade."},
-{n:16,name:"iShop (revenda oficial Apple)",addr:"Shopping Paris",cat:["Celulares","Tecnologia"],l:"v",o:"Nova",p:[-25.5072,-54.6066],
+{n:16,name:"iShop (revenda oficial Apple)",addr:"Shopping Paris",cat:["Celulares","Tecnologia"],l:"v",o:"Nova",p:[-25.51323,-54.60583],x:1,
 why:"Única revenda certificada “Apple Premium Reseller” do Paraguai. Melhor lugar para iPhone original."},
-{n:17,name:"Samsung (loja oficial)",addr:"Shopping Paris",cat:["Celulares","Tecnologia"],l:"v",o:"Nova",p:[-25.5077,-54.6064],
+{n:17,name:"Samsung (loja oficial)",addr:"Shopping Paris",cat:["Celulares","Tecnologia"],l:"v",o:"Nova",p:[-25.51275,-54.60601],x:1,
 why:"Primeira loja oficial da Samsung em Ciudad del Este, segundo a própria Samsung."},
 {n:18,name:"Casa Americana",addr:"Av. San Blás, 146",cat:["Perfumes","Moda","Casa"],l:"v",o:"Nova",p:[-25.50897,-54.60888],x:1,
 why:"Loja tradicional, citada por guias. Também tem loja no Shopping Paris.",warn:"Um guia antigo diz San Blás 811. O Google Maps mostra 146."},
-{n:19,name:"La Petisquera",addr:"Av. Monseñor Rodríguez, 810 (esq. Piribebuy)",cat:["Perfumes","Bebidas","Moda"],l:"v",o:"Nova",p:[-25.5099,-54.6121],
+{n:19,name:"La Petisquera",addr:"Av. Monseñor Rodríguez, 810 (esq. Piribebuy)",cat:["Perfumes","Bebidas","Moda"],l:"v",o:"Nova",p:[-25.50987,-54.60933],x:1,
 why:"Perfumes, joias e bebidas finas, com adega. Citada por vários guias."},
-{n:20,name:"Shopping Paris (o shopping)",addr:"Av. Dr. Luis María Argaña, 7000 • ~300 m da aduana",cat:["Shopping","Moda","Tecnologia"],l:"v",o:"Nova",p:[-25.5076,-54.6070],
+{n:20,name:"Shopping Paris (o shopping)",addr:"Av. Dr. Luis María Argaña, 7000 • ~450 m ao sul da aduana",cat:["Shopping","Moda","Tecnologia"],l:"v",o:"Nova",p:[-25.5131,-54.60629],x:1,
 why:"Shopping grande e moderno, com lojas oficiais (Samsung, iShop) e praça de alimentação. Ambiente mais controlado que a rua."},
-{n:21,name:"Shopping del Este (o shopping)",addr:"Av. Monseñor Rodríguez, em frente à aduana paraguaia",cat:["Shopping","Tecnologia","Perfumes"],l:"v",o:"Nova",p:[-25.5100,-54.6056],x:1,
+{n:21,name:"Shopping del Este (o shopping)",addr:"Av. Monseñor Rodríguez, em frente à aduana paraguaia",cat:["Shopping","Tecnologia","Perfumes"],l:"v",o:"Nova",p:[-25.51046,-54.60562],x:1,
 why:"Shopping tradicional, logo na saída da ponte. Lá dentro, prefira lojas conhecidas (New Zone, La Petisquera).",warn:"São mais de mil lojas. Nem todas são confiáveis."},
-{n:22,name:"Cellshop (unidade Shopping Paris)",addr:"Shopping Paris, 2º andar, Arena Shops",cat:["Tecnologia","Perfumes"],l:"v",o:"Nova",p:[-25.5079,-54.6075],
+{n:22,name:"Cellshop (unidade Shopping Paris)",addr:"Shopping Paris, 2º andar, Arena Shops",cat:["Tecnologia","Perfumes"],l:"v",o:"Nova",p:[-25.51275,-54.60657],x:1,
 why:"Mesma rede da Cellshop, dentro do Shopping Paris."},
-{n:23,name:"Casa Americana (unidade Shopping Paris)",addr:"Shopping Paris",cat:["Perfumes","Moda"],l:"v",o:"Nova",p:[-25.5070,-54.6074],
+{n:23,name:"Casa Americana (unidade Shopping Paris)",addr:"Shopping Paris",cat:["Perfumes","Moda"],l:"v",o:"Nova",p:[-25.51323,-54.60675],x:1,
 why:"Jornais citam a Casa Americana entre as lojas famosas do Shopping Paris."},
-{n:24,name:"La Petisquera (unidade Shopping del Este)",addr:"Shopping del Este, loja 20",cat:["Perfumes","Bebidas"],l:"v",o:"Nova",p:[-25.5102,-54.6052],
+{n:24,name:"La Petisquera (unidade Shopping del Este)",addr:"Shopping del Este, loja 20",cat:["Perfumes","Bebidas"],l:"v",o:"Nova",p:[-25.51072,-54.6054],x:1,
 why:"Mesma rede da La Petisquera, perto da ponte."},
-{n:25,name:"Elegância Company",addr:"Ed. Victoria, Av. Adrián Jara",cat:["Perfumes","Beleza"],l:"a",o:"Nova",p:[-25.5111,-54.6082],
+{n:25,name:"Elegância Company",addr:"Ed. Victoria, Av. Adrián Jara",cat:["Perfumes","Beleza"],l:"a",o:"Nova",p:[-25.51085,-54.6086],
 why:"Rede com 7 lojas de perfume e maquiagem, citada por guias.",warn:"Existem lojas com nomes parecidos. Confira o nome exato na fachada."},
-{n:26,name:"Lai Lai Center (galeria)",addr:"Av. Adrián Jara",cat:["Tecnologia","Games"],l:"a",o:"Nova",p:[-25.5114,-54.6110],
+{n:26,name:"Lai Lai Center (galeria)",addr:"Av. Adrián Jara",cat:["Tecnologia","Games"],l:"a",o:"Nova",p:[-25.51053,-54.60933],x:1,
 why:"Prédio de informática e peças de computador, bom para gamers.",warn:"Muitas lojas pequenas. Prefira Visãovip e Icompy, e teste tudo."},
-{n:27,name:"Jebai Center (galeria)",addr:"Av. Adrián Jara (alguns guias dizem Monseñor Rodríguez)",cat:["Games","Celulares","Beleza"],l:"a",o:"Nova",p:[-25.5111,-54.6097],
+{n:27,name:"Jebai Center (galeria)",addr:"Av. Adrián Jara (alguns guias dizem Monseñor Rodríguez)",cat:["Games","Celulares","Beleza"],l:"a",o:"Nova",p:[-25.51048,-54.60976],x:1,
 why:"Onde ficam a Atacado Connect e a Mobile Zone.",warn:"Galeria com muitas lojas. Fique nas que você já pesquisou."},
-{n:28,name:"Oasis Plaza Shopping",addr:"Av. San Blás esq. Capitán Miranda • Rotonda Oasis",cat:["Shopping","Moda"],l:"a",o:"Nova",p:[-25.5082,-54.6172],
+{n:28,name:"Oasis Plaza Shopping",addr:"Av. San Blás esq. Capitán Miranda • Rotonda Oasis",cat:["Shopping","Moda"],l:"a",o:"Nova",p:[-25.5088,-54.6155],x:1,
 why:"Shopping novo na entrada do microcentro. Abre 8h–18h (seg a sáb).",warn:"É novo: ainda há pouca opinião de clientes."},
 {n:29,name:"Casa Bo",addr:"Endereço não confirmado",cat:["Tecnologia"],l:"a",o:"Nova",p:null,
 why:"Citada por guia como especialista em tecnologia.",warn:"Não achei o endereço. Sem pino no mapa: peça no Maps."},
@@ -254,18 +254,18 @@ why:"Tem unidade da La Petisquera, segundo guia.",warn:"Não achei o endereço. 
 const R=[
 {id:1,name:"Ponte da Amizade a pé",lvl:"r",shape:"bridge",
 txt:"Há relatos de assalto a pedestres. Atravesse só de dia e com movimento. À noite, não atravesse a pé. Em 2026 a polícia reforçou a segurança na ponte."},
-{id:2,name:"Saída da ponte e aduana",lvl:"r",shape:"c",c:[-25.5096,-54.6048],r:120,
+{id:2,name:"Saída da ponte e aduana",lvl:"r",shape:"c",c:[-25.50946,-54.60450],r:70,
 txt:"Onde mais aparecem os falsos guias (“pirañitas”) e camelôs. Eles levam turistas a lojas de golpe. Não siga ninguém."},
-{id:3,name:"Galerias da Av. San Blás",lvl:"r",shape:"road",c:[-25.5084,-54.6150],
+{id:3,name:"Galerias da Av. San Blás",lvl:"r",shape:"road",c:[-25.50855,-54.61330],
 txt:"Golpes registrados na Galeria Brasil (Paseo San Blas, 2025) e na Movi Store, no Shopping Alfonzo (2026). Lojas foram fechadas. Não sei o ponto exato: por isso a avenida toda está marcada em vermelho tracejado. Fique nas lojas da lista."},
-{id:4,name:"Rotonda Reloj",lvl:"r",shape:"c",c:[-25.5083,-54.6113],r:45,
+{id:4,name:"Rotonda Reloj",lvl:"r",shape:"c",c:[-25.50940,-54.61022],r:38,
 txt:"Rotatória da Ruta PY02 com a Av. Carlos Antonio López. Um turista foi abordado por um motociclista aqui e depois assaltado."},
-{id:5,name:"Shopping Vendôme",lvl:"m",shape:"c",c:[-25.5120,-54.6117],r:60,
+{id:5,name:"Shopping Vendôme",lvl:"m",shape:"c",c:[-25.51164,-54.60925],r:45,
 txt:"Já teve várias lojas fechadas por golpe em anos anteriores. A administração proibiu “guias” lá dentro. Fique nas lojas que você pesquisou."},
 {id:6,name:"Todo o microcentro depois das 17h",lvl:"m",shape:"area",
 txt:"As lojas fecham e as ruas esvaziam. Guias de viagem pedem para não andar a pé à noite. Use táxi com preço combinado."},
 {id:7,name:"Bairro San Rafael",lvl:"r",txt:"Turista foi levado por falsos guias e assaltado. Não aceite “passeio” com desconhecidos."},
-{id:8,name:"Shopping Internacional, 1º andar",lvl:"r",txt:"A loja “Atacado da Fronteira” foi fechada pela polícia em 01/12/2026, suspeita de golpe de cerca de R$ 1 milhão."},
+{id:8,name:"Shopping Internacional, 1º andar",lvl:"r",shape:"c",c:[-25.51154,-54.60822],r:36,txt:"A loja “Atacado da Fronteira” foi fechada pela polícia em 01/12/2026, suspeita de golpe de cerca de R$ 1 milhão."},
 {id:9,name:"Galeria Orquídea",lvl:"m",txt:"Brasileiro denunciou golpe em loja desta galeria (2024)."},
 {id:10,name:"Calçadão central, ~2 km da ponte",lvl:"m",txt:"Jornal local relatou concentração de dependentes químicos (2023). Evite andar a pé por lá."},
 {id:11,name:"Compras por WhatsApp ou Pix",lvl:"r",txt:"Golpe frequente: paga antes e o produto nunca chega. Pague só no caixa, com o produto na mão."},
@@ -291,7 +291,8 @@ const SRC=[
 ["ABC Color: dependentes químicos no centro (2023)","https://www.abc.com.py/este/2023/09/21/adictos-generan-temor-a-turistas-y-pobladores-de-ciudad-del-este/"],
 ["Última Hora: Oasis Plaza Shopping","https://www.ultimahora.com/se-inaugura-oasis-plaza-shopping-en-emblematico-punto-de-cde"],
 ["Google Maps: Casa Americana, Av. San Blás 146","https://www.google.com/maps/place/Casa+Americana,+Av.+San+Bl%C3%A1s+146,+Cd.+del+Este+7000,+Paraguay/@-25.5089699,-54.6088785,16z"],
-["Wikipedia: Ponte da Amizade (coordenadas)","https://en.wikipedia.org/wiki/Friendship_Bridge_(Brazil%E2%80%93Paraguay)"]
+["Wikipedia: Ponte da Amizade (coordenadas)","https://en.wikipedia.org/wiki/Friendship_Bridge_(Brazil%E2%80%93Paraguay)"],
+["OpenStreetMap: ruas e posição das lojas (© colaboradores do OpenStreetMap)","https://www.openstreetmap.org/#map=17/-25.5105/-54.6085"]
 ];
 
 /* ---------- utilidades ---------- */
@@ -304,42 +305,36 @@ const save=()=>{try{localStorage.setItem("cde-visitadas",JSON.stringify(done))}c
 
 /* ---------- mapa ---------- */
 const svg=$("map"),NS="http://www.w3.org/2000/svg";
-const full={x:0,y:0,w:2400,h:1000};let vb={...full};
+const full={x:0,y:0,w:2600,h:1500};let vb={...full};
 const setVB=()=>svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
 const line=(pts)=>pts.map(([la,ln])=>`${X(ln).toFixed(0)},${Y(la).toFixed(0)}`).join(" ");
-const roads=[
-{n:"Av. San Blás / Ruta PY02",w:22,pts:[[-25.5094,-54.6040],[-25.5089,-54.6089],[-25.5086,-54.6130],[-25.5082,-54.6172],[-25.5079,-54.6200]],lab:[-25.5079,-54.6150]},
-{n:"Av. Monseñor Rodríguez",w:18,pts:[[-25.5099,-54.6042],[-25.5100,-54.6081],[-25.50996,-54.61054],[-25.5099,-54.6140],[-25.5098,-54.6180]],lab:[-25.5103,-54.6160]},
-{n:"Av. Adrián Jara",w:16,pts:[[-25.5108,-54.6060],[-25.5111,-54.6090],[-25.5116,-54.6121],[-25.5119,-54.6170]],lab:[-25.5123,-54.6150]},
-{n:"Av. Luis María Argaña",w:18,pts:[[-25.5092,-54.6044],[-25.5078,-54.6060],[-25.5068,-54.6085],[-25.5050,-54.6120]],lab:[-25.5052,-54.6100]},
-{n:"Av. Carlos A. López",w:12,pts:[[-25.5078,-54.6112],[-25.5085,-54.6110],[-25.50996,-54.61054],[-25.5125,-54.6100]],lab:null},
-{n:"Reg. Piribebuy",w:10,pts:[[-25.5090,-54.6123],[-25.5099,-54.6121],[-25.5116,-54.6121],[-25.5128,-54.6120]],lab:null},
-{n:"Itá Yvaté",w:10,pts:[[-25.5090,-54.6083],[-25.5100,-54.6081],[-25.5124,-54.6079]],lab:null}
-];
+const W=[[4,[-205,-17,-63,33,55,77,110,95]],[4,[204,65,196,105,194,114,191,119,177,146]],[4,[257,266,253,265,251,262,250,259,250,254,251,246,255,233,260,221,264,216,269,207,274,199,279,192,289,179,295,171,304,159,306,155,313,146,317,141,320,138,324,133,327,130,333,121,335,119,337,116,343,104,347,89,352,73,356,61]],[4,[426,88,447,105,456,112,465,124,475,138,477,150,477,162,477,198,476,237,475,251,474,274,474,285]],[4,[720,64,670,71,634,75,613,76,585,75,572,71,525,-2,509,-15,487,-29,434,-46,352,-53,334,-56,327,-53,320,-50,299,-34,277,-13,273,-11]],[4,[982,101,942,110,924,114,909,117,899,120,859,132,849,136,837,143,833,145,825,151,820,156,816,163,811,172,799,172]],[4,[1164,305,1157,302,1151,297,1146,292,1139,280,1133,259,1130,239,1129,210,1128,176,1122,152,1116,132,1103,102,1097,94,1087,89,1076,85,1069,83,1060,83,1032,87,1005,91,980,95]],[4,[1139,-66,1136,-52,1132,-20,1127,11,1123,53,1127,75,1161,168,1180,203]],[4,[1618,214,1615,203,1601,170,1590,154,1529,73,1494,35,1488,33,1481,35,1463,36,1450,36,1442,34,1430,28,1421,24,1395,14,1354,3,1321,-2,1288,-6,1275,25,1232,121,1199,205]],[4,[1416,95,1396,83,1394,79,1395,76,1396,70,1421,24]],[4,[2427,266,2410,264,2401,258,2393,250,2390,240,2392,225,2395,218,2405,199,2419,182,2436,172]],[4,[-232,44,-171,65,-166,67,-89,93,12,128,50,142,57,142,66,142,159,138]],[4,[475,138,441,206]],[4,[777,171,772,171,758,170,729,169,707,170,693,170,679,172,604,185,577,188,521,195,515,195]],[4,[899,120,899,124,900,129,901,137,902,145,903,151,904,159,908,194,909,199,910,209,916,252,917,260,921,294,923,312,925,326]],[4,[980,95,982,101,985,111,990,134,994,153,997,167,1005,195,1007,204,1009,211,1012,224,1016,238,1018,251,1019,255,1022,266,1023,271,1024,278,1025,284,1030,307,1031,313,1032,316,1034,329,1038,340,1050,374,1053,385]],[4,[1122,152,1060,165]],[4,[1242,210,1270,165]],[4,[1306,116,1319,89,1354,3]],[4,[257,266,271,266,292,267,305,267,317,268,338,275,356,280,376,289,405,305,492,362,513,377,526,385]],[4,[317,167,357,196,429,249,474,285]],[4,[604,185,630,308]],[4,[772,171,774,228,773,241,767,259,760,269,746,275,737,279,732,281,691,297,658,303,630,308,628,309,626,310,616,316,599,319,585,318,570,316,561,310,554,301,550,291,534,256,527,232,524,218,521,195]],[4,[1467,120,1442,110,1434,106,1425,101,1416,95]],[4,[147,432,198,432]],[4,[257,266,251,330,251,347,251,360,251,432]],[4,[251,360,267,361,303,363,321,366,335,372,369,391,414,421,467,455]],[4,[526,385,553,398,567,402,581,403,594,403,609,401,616,399,638,393,667,383,692,375,695,374,800,342,812,339,836,331,844,328,853,326,870,322,891,320,902,321,914,323,925,326,946,333,976,350,991,367,999,386]],[4,[823,405,819,395,816,386,813,379,803,352,803,350,800,342]],[4,[708,465,715,448,719,442,726,438,789,415,823,405,829,403,896,387,903,387,910,389,917,393,920,397,922,404,923,413,924,434,923,444,922,467]],[4,[999,386,1053,385,1079,388,1087,390,1122,404,1153,414,1165,417,1177,420,1187,422,1231,433,1237,434,1239,435]],[4,[1239,435,1239,437,1240,471]],[4,[400,501,303,499,198,497,175,497,157,497,144,501,118,505,79,532,62,536,-13,552,-54,562,-73,567,-80,571,-84,577,-86,583,-86,592,-84,597,-67,618,-28,666]],[4,[198,432,198,497]],[4,[251,432,285,433,297,436,310,442,321,449,400,501,454,532,471,533]],[4,[999,386,999,400,1001,468]],[4,[1122,404,1108,430,1092,453,1085,463,1079,469]],[4,[119,662,113,637,110,612,101,579,79,532]],[4,[1238,535,1184,536,1166,537,1146,536,1055,536,1002,536,845,535,819,534,796,534,791,534,771,534,765,534,706,534,685,534,680,534,471,533]],[4,[370,776,369,676]],[4,[561,677,561,779]],[4,[653,791,653,780,653,678]],[4,[810,679,812,782]],[4,[902,794,899,784,900,680]],[4,[1232,984,1219,837,1211,736,1206,681]],[4,[1293,683,1377,684,1400,684]],[4,[285,870,282,844,287,824,298,802,340,767,356,753]],[4,[370,776,362,788,352,799,329,825,297,855,285,870]],[4,[486,790,561,790,592,791,653,791,699,791,723,791,738,792,798,792,811,792,894,794,902,794,972,794,982,794,1044,794,1055,789]],[4,[798,792,797,859,797,874,796,930,796,938,796,966,825,1087]],[4,[900,957,902,794]],[4,[1055,789,1077,791,1098,796,1129,806,1219,837,1297,865]],[4,[799,1245,762,1185,730,1111,727,1103,697,1025,697,964,697,944,699,791,699,781]],[4,[1053,951,1054,901,1055,794,1055,789,1055,787,1057,681]],[4,[605,942,605,1018,607,1043,616,1074,618,1082,641,1136,645,1144,651,1159,697,1267,722,1303]],[4,[1129,1009,1057,1041,978,1061]],[4,[1232,984,1306,981,1316,980]],[4,[2048,1599,2138,1611,2220,1622,2244,1625,2259,1624,2263,1623,2268,1621,2282,1589,2285,1563,2275,1538,2247,1501,2233,1490,2211,1467,2207,1457,2204,1430,2203,1395,2201,1376,2190,1350,2172,1316,2166,1281,2164,1259,2165,1249,2169,1243,2188,1220,2213,1198,2236,1183,2258,1178,2278,1172,2296,1161,2313,1148,2337,1139,2369,1134,2435,1127,2476,1124,2543,1116,2636,1105,2645,1105,2778,1116,2912,1124,3045,1133,3180,1140,3312,1147,3329,1148,3475,1157]],[4,[978,1061,970,1062,872,1079,825,1087,727,1103,669,1125,641,1136,518,1182]],[4,[508,1198,523,1192,645,1144,721,1115,730,1111,828,1094,971,1070]],[4,[1197,1106,1193,1101,1188,1092,1180,1082,1130,1014]],[4,[1151,1116,1197,1106,1218,1104,1242,1106,1255,1111,1298,1128,1318,1137,1329,1135]],[4,[825,1087,828,1094,863,1180,871,1192]],[4,[871,1192,941,1173]],[4,[939,1164,971,1157,993,1152,1029,1144,1038,1143,1123,1122,1151,1116]],[4,[1284,1426,1275,1389,1272,1375,1234,1225,1226,1202,1218,1172,1217,1164,1212,1148,1201,1113,1197,1106]],[4,[1465,1469,1461,1465,1454,1464]],[4,[176,1271,266,1287]],[4,[266,1287,418,1224]],[4,[450,1283,460,1279,509,1256,530,1247,533,1245]],[4,[871,1192,799,1245,737,1291,722,1303,698,1322,630,1372,622,1379,621,1380]],[4,[878,1336,799,1245]],[4,[707,1464,716,1457,734,1442,774,1412,777,1409,799,1392,834,1368,868,1344,878,1336,956,1282,969,1278]],[4,[1463,1474,1465,1469]],[4,[266,1287,251,1323,250,1334,255,1344,280,1379,320,1436,380,1526,394,1543,402,1555,433,1616,434,1624,431,1632]],[4,[280,1379,379,1337,445,1310]],[4,[998,1395,997,1388,969,1278,951,1208,941,1173,939,1164]],[4,[249,1472,320,1436]],[4,[379,1337,433,1448,475,1533,544,1675]],[4,[799,1392,886,1494,923,1537]],[4,[1021,1506,1006,1485,993,1466,955,1424,878,1336]],[4,[1360,1493,1352,1421]],[4,[1454,1464,1360,1493,1346,1497,1155,1556,1143,1559,862,1646,848,1650]],[4,[475,1533,380,1526,281,1517]],[4,[853,1664,860,1662,867,1659,1148,1572,1160,1569,1345,1511,1358,1507,1413,1490,1428,1485,1463,1474]],[4,[1123,1122,1089,1083,1072,1062,1067,1055,1062,1047]],[4,[1284,1426,1275,1389,1272,1375,1234,1225,1226,1202,1218,1172,1217,1164,1212,1148,1201,1113,1197,1106]],[4,[251,432,285,433,297,436,310,442,321,449,400,501,454,532,471,533]],[4,[198,432,251,432]],[4,[483,620,472,603]],[4,[526,385,553,398,567,402,581,403,594,403,609,401,616,399,638,393,667,383,692,375,695,374,800,342,812,339,836,331,844,328,853,326,870,322,891,320,902,321,914,323,925,326,946,333,976,350,991,367,999,386]],[4,[257,266,271,266,292,267,305,267,317,268,338,275,356,280,376,289,405,305,492,362,513,377,526,385]],[4,[999,386,1053,385,1079,388,1087,390,1122,404,1153,414,1165,417,1177,420,1187,422,1231,433,1237,434,1239,435]],[4,[1240,471,1238,535]],[4,[799,1245,762,1185,730,1111,727,1103,697,1025,697,964,697,944,699,791,699,781]],[3,[471,466,580,465,651,465,663,465,675,465,708,465,724,465,799,465,821,466,836,466,866,466,880,467,922,467,963,468,991,468,1001,468]],[3,[472,603,471,533]],[3,[1001,468,1002,536,1000,607]],[3,[113,637,44,649,2,658,-28,666]],[3,[47,721,90,712,139,703,274,682,309,678,337,676,357,676,363,676,369,676,416,676,419,676,433,677,468,677]],[3,[-675,2133,-664,2113,-653,2093,-600,2052,-582,2032,-558,1980,-546,1954,-530,1916,-522,1897,-503,1854,-493,1829,-477,1780,-455,1707,-447,1688,-439,1672,-428,1651,-409,1616,-375,1542,-366,1523,-362,1511,-360,1508,-345,1469,-339,1456,-333,1442,-308,1371,-303,1362,-281,1338,-263,1322,-178,1246,-168,1232,-160,1215,-150,1177,-145,1136,-139,1115,-127,1092,-116,1071,-110,1062,-82,1031,-5,958,34,927,46,914,60,898,72,877,122,804,125,798,132,789]],[3,[139,795,253,881]],[3,[1283,680,1297,865]],[3,[1350,1403,1339,1260,1329,1135,1327,1112,1316,980,1308,874,1307,865,1293,683,1291,664]],[3,[135,799,247,886]],[3,[348,988,302,932,276,903,272,898]],[3,[1297,865,1306,981,1317,1112,1317,1120,1318,1137,1322,1188,1323,1196,1328,1261,1331,1295,1339,1404]],[3,[275,961,227,1111,197,1206,176,1271,169,1304,169,1337,173,1355,181,1373,200,1408,249,1472,251,1475,281,1517]],[3,[447,1097,427,1073,348,988]],[3,[508,1198,508,1199,533,1245,583,1342,595,1354,621,1380,630,1388,657,1415,673,1431,699,1457,707,1464,712,1469,746,1503,788,1542,795,1549,807,1559,817,1570,822,1578,828,1593,832,1603,847,1645,848,1650,853,1664,866,1701,867,1704,875,1725,876,1728,878,1736,885,1759,891,1777,894,1789,899,1808,902,1822,906,1836,917,1880,944,1969,974,2070,980,2088,986,2111,1008,2190,1010,2201,1013,2218,1016,2257,1019,2291,1020,2298,1025,2350,1029,2396,1030,2405,1033,2441,1039,2503,1040,2508,1041,2518,1042,2533]],[3,[1335,1410,1284,1426,1206,1449,1126,1473]],[3,[1129,1484,1336,1420]],[3,[281,1517,281,1521,279,1531,274,1563,271,1583,268,1595,265,1606,261,1611,256,1619,250,1626,244,1632,230,1638,212,1641,179,1640,174,1639,118,1626,-37,1628,-40,1628,-75,1628,-95,1630,-100,1630,-123,1638,-128,1642,-145,1653,-281,1738,-288,1743,-359,1789,-366,1798,-387,1823,-392,1834,-393,1846,-392,1854,-393,1864]],[3,[835,1574,831,1566,828,1561,825,1558,819,1550,805,1538,805,1537,793,1527,749,1489,748,1488,736,1476,728,1469,721,1462,716,1457,666,1408,630,1372,618,1361,601,1345,593,1337,589,1331,567,1288,545,1246,523,1192,518,1182]],[3,[1112,1478,1021,1506,923,1537,863,1555,843,1562,831,1566,817,1570,788,1580,748,1593,741,1595,728,1603,720,1611,717,1616,712,1627,707,1656,706,1664,705,1671,703,1679,701,1685,699,1697,697,1703,693,1713,690,1719,681,1725,670,1730]],[3,[703,1722,705,1714,707,1707,709,1700,712,1690,714,1672,717,1649,718,1643,720,1631,722,1627,724,1623,725,1619,726,1618,729,1615,734,1609,749,1601,803,1585,822,1578,835,1574,1116,1488]],[3,[984,680,1024,681,1049,681,1054,681,1057,681,1128,681,1206,681,1283,680]],[3,[972,679,984,680]],[3,[1055,789,1077,791,1098,796,1129,806,1219,837,1297,865]],[3,[486,790,561,790,592,791,653,791,699,791,723,791,738,792,798,792,811,792,894,794,902,794,972,794,982,794,1044,794,1055,789]],[3,[468,789,486,790]],[3,[1350,1403,1339,1260,1329,1135,1327,1112,1316,980,1308,874,1307,865,1293,683,1291,664]],[3,[1336,1420,1339,1422,1342,1424,1350,1423,1352,1421,1355,1418,1355,1417,1353,1408,1350,1403]],[2,[978,1061,980,958,980,951,982,794,982,785,984,680,987,667,992,650]],[2,[1038,1143,979,1068]],[2,[1126,1473,1118,1443,1101,1373,1081,1298,1071,1258,1045,1167,1038,1143]],[2,[1029,1144,1058,1260,1085,1376,1112,1478]],[2,[1126,1473,1118,1443,1101,1373,1081,1298,1071,1258,1045,1167,1038,1143]],[1,[468,677,468,690,468,702,468,778]],[1,[468,789,469,837,468,940,464,1027,461,1065]],[1,[458,1081,456,1090,453,1099]],[1,[451,1104,421,1207,418,1224,421,1251,424,1265,431,1281,445,1310,493,1407,537,1493,542,1504,546,1512,554,1528,613,1649,639,1699,644,1712,648,1716,658,1734]],[1,[675,1741,670,1730,656,1701,653,1696,629,1649,626,1644,596,1584,580,1551,573,1538,566,1522,558,1507,553,1498,549,1489,542,1475,522,1435,506,1399,503,1393,493,1372,478,1341,460,1304,456,1295,453,1290,452,1287,450,1283,440,1264,434,1246,434,1227,437,1209,451,1155,457,1137,460,1126,464,1115]],[1,[472,603,450,603,415,603,384,603,352,602,345,602,323,604,311,605,294,607,239,617,161,629,113,637]],[1,[113,637,44,649,2,658,-28,666]],[1,[1000,607,809,606,798,606,705,605,653,604,573,604,508,603,472,603]],[1,[467,1104,469,1094,471,1084,475,1058,478,1027,480,940,486,790]],[1,[465,649,466,659,467,673]],[0,[1478,640,1434,640,1387,640]],[0,[1378,640,1316,640,1302,640,1300,640]],[0,[1584,641,1478,640]],[0,[460,627,438,630,364,634,337,636,210,647,188,651]],[0,[15,693,59,685,103,677,147,668,188,662,227,657,296,650,359,644,373,643]],[0,[460,627,458,631,458,636,458,640,461,644]],[0,[492,645,507,643,512,643,517,644,564,644,653,643,674,643,690,643,733,644,766,644,803,645,839,645,887,646,962,647]],[0,[1233,638,1220,638,1205,638,1128,637,1054,635,993,634]],[0,[1271,639,1265,639,1233,638]],[0,[1634,645,1584,641]],[0,[1478,652,1490,652,1528,652,1583,650]],[0,[15,693,59,685,103,677,147,668,188,662,227,657,296,650,359,644,373,643]],[0,[-342,786,-215,755,-104,723]],[0,[460,627,438,630,364,634,337,636,210,647,188,651]],[0,[646,628,573,627,493,628]],[0,[2841,428,2825,447,2791,489,2757,529,2736,552,2718,570,2702,583,2682,596,2667,605,2648,616,2623,626,2600,634,2579,640,2544,646,2520,648,2497,648]],[0,[2185,649,1917,647]],[0,[493,628,491,625,488,622,483,620]],[0,[465,649,469,651,474,652,480,652,485,651]]];
+const SB=[[[472, 603], [450, 603], [415, 603], [384, 603], [352, 602], [345, 602], [323, 604], [311, 605], [294, 607], [239, 617], [161, 629], [113, 637]], [[113, 637], [44, 649], [2, 658], [-28, 666]], [[1000, 607], [809, 606], [798, 606], [705, 605], [653, 604], [573, 604], [508, 603], [472, 603]]];
+const LB=[["Av. San Blás",700,588,0],["Ruta PY02",1330,626,0],["Av. Monseñor Rodríguez",1110,668,0],["Av. Adrián Jara",640,780,0],["Av. Luis María Argaña",1322,1080,86],["Av. Carlos A. López",992,960,-89],["Piribebuy",1062,880,-89],["Av. Pioneros del Este",480,1000,-89],["Itá Ybaté",1262,1320,76]];
 function draw(){
  let h=`<defs><pattern id="hat" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#d62828" opacity=".18"/><line x1="0" y1="0" x2="0" y2="14" stroke="#d62828" stroke-width="5" opacity=".45"/></pattern></defs>`;
  h+=`<rect x="-3000" y="-3000" width="9000" height="7000" fill="var(--land)"/>`;
  /* Brasil (Foz) */
- h+=`<rect x="${X(-54.5986)}" y="-3000" width="6000" height="7000" fill="var(--foz)"/>`;
+ h+=`<rect x="${X(-54.5983)}" y="-3000" width="6000" height="7000" fill="var(--foz)"/>`;
  /* rio Paraná */
- h+=`<path d="M${X(-54.6034)},-3000 C${X(-54.6040)},300 ${X(-54.6032)},700 ${X(-54.6038)},4000 L${X(-54.5982)},4000 C${X(-54.5986)},700 ${X(-54.5990)},300 ${X(-54.5986)},-3000Z" fill="var(--water)"/>`;
+ h+=`<path d="M${X(-54.6034)},-3000 C${X(-54.6040)},300 ${X(-54.6033)},900 ${X(-54.6042)},4000 L${X(-54.5976)},4000 C${X(-54.5982)},900 ${X(-54.5985)},300 ${X(-54.5980)},-3000Z" fill="var(--water)"/>`;
  h+=`<text x="${X(-54.6011)}" y="${Y(-25.5040)}" text-anchor="middle" font-size="34" font-style="italic" fill="#fff" opacity=".9" transform="rotate(90 ${X(-54.6011)} ${Y(-25.5040)})">Rio Paraná</text>`;
  /* zona microcentro à noite */
- h+=`<path d="M${X(-54.6045)},${Y(-25.5060)} L${X(-54.6185)},${Y(-25.5068)} L${X(-54.6185)},${Y(-25.5132)} L${X(-54.6045)},${Y(-25.5118)}Z" fill="none" stroke="var(--warn)" stroke-width="5" stroke-dasharray="18 12"/>`;
- h+=`<text x="${X(-54.6183)}" y="${Y(-25.5128)}" font-size="22" fill="var(--warn)" font-weight="700">Microcentro: evite a pé após 17h</text>`;
- /* ruas */
- roads.forEach(r=>{h+=`<polyline points="${line(r.pts)}" fill="none" stroke="var(--roadline)" stroke-width="${r.w+6}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${line(r.pts)}" fill="none" stroke="var(--road)" stroke-width="${r.w}" stroke-linecap="round" stroke-linejoin="round"/>`});
- roads.forEach(r=>{if(r.lab)h+=`<text x="${X(r.lab[1])}" y="${Y(r.lab[0])}" font-size="22" fill="var(--mute)" font-weight="600">${esc(r.n)}</text>`});
- [["Carlos A. López",-25.5126,-54.6099],["Piribebuy",-25.5130,-54.6128],["Itá Yvaté",-25.5126,-54.6085]].forEach(([t,la,ln])=>{h+=`<text x="${X(ln)}" y="${Y(la)}" font-size="18" fill="var(--mute)" text-anchor="middle" transform="rotate(-80 ${X(ln)} ${Y(la)})">${t}</text>`});
+ h+=`<rect x="${X(-54.6170)}" y="${Y(-25.5075)}" width="${X(-54.6045)-X(-54.6170)}" height="${Y(-25.5160)-Y(-25.5075)}" fill="none" stroke="var(--warn)" stroke-width="5" stroke-dasharray="18 12"/>`;
+ h+=`<text x="${X(-54.6049)}" y="${Y(-25.5075)+30}" text-anchor="end" font-size="22" fill="var(--warn)" font-weight="700" paint-order="stroke" stroke="var(--land)" stroke-width="5">Microcentro: evite a pé após 17h</text>`;
+ /* ruas (OpenStreetMap) */
+ const SW=[26,22,18,15,9];
+ for(let pass=0;pass<2;pass++)W.forEach(([r,c])=>{let d="M"+c[0]+","+c[1];for(let i=2;i<c.length;i+=2)d+="L"+c[i]+","+c[i+1];h+=`<path d="${d}" fill="none" stroke="${pass?"var(--road)":"var(--roadline)"}" stroke-width="${SW[r]+(pass?0:5)}" stroke-linecap="round" stroke-linejoin="round"/>`});
+ LB.forEach(([t,x,y,a])=>{h+=`<text x="${x}" y="${y}" font-size="20" font-weight="600" fill="var(--mute)" text-anchor="middle" transform="rotate(${a} ${x} ${y})" paint-order="stroke" stroke="var(--land)" stroke-width="5">${esc(t)}</text>`});
  /* ponte */
- const by=Y(-25.50958);
- h+=`<rect x="${X(-54.6040)}" y="${by-14}" width="${X(-54.5982)-X(-54.6040)}" height="28" fill="var(--road)" stroke="var(--roadline)" stroke-width="4"/>`;
+ const by=Y(-25.50946);
+ h+=`<rect x="${X(-54.60366)}" y="${by-14}" width="${X(-54.59815)-X(-54.60366)}" height="28" fill="var(--road)" stroke="var(--roadline)" stroke-width="4"/>`;
  h+=`<text x="${X(-54.6011)}" y="${by-26}" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">Ponte da Amizade</text>`;
  /* zonas de risco */
  R.filter(r=>r.shape).forEach(r=>{
   const col=r.lvl=="r"?"var(--red)":"var(--warn)";
-  if(r.shape=="bridge")h+=`<rect class="rz" data-r="${r.id}" x="${X(-54.6040)}" y="${by-34}" width="${X(-54.5982)-X(-54.6040)}" height="68" fill="url(#hat)" stroke="${col}" stroke-width="4"/>`;
-  if(r.shape=="road")h+=`<polyline class="rz" data-r="${r.id}" points="${line(roads[0].pts)}" fill="none" stroke="#d62828" stroke-width="10" stroke-dasharray="20 14" opacity=".8"/>`;
+  if(r.shape=="bridge")h+=`<rect class="rz" data-r="${r.id}" x="${X(-54.60366)}" y="${by-34}" width="${X(-54.59815)-X(-54.60366)}" height="68" fill="url(#hat)" stroke="${col}" stroke-width="4"/>`;
+  if(r.shape=="road")SB.forEach(g=>{h+=`<polyline class="rz" data-r="${r.id}" points="${g.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#d62828" stroke-width="10" stroke-dasharray="20 14" opacity=".85"/>`});
   if(r.shape=="c")h+=`<circle class="rz" data-r="${r.id}" cx="${X(r.c[1])}" cy="${Y(r.c[0])}" r="${r.r}" fill="${r.lvl=="r"?"url(#hat)":"rgba(199,119,0,.18)"}" stroke="${col}" stroke-width="4"/>`;
  });
  R.filter(r=>r.shape&&r.shape!="area").forEach(r=>{
@@ -350,7 +345,7 @@ function draw(){
  h+=`<text x="${X(-54.5975)}" y="${Y(-25.5050)}" font-size="26" font-weight="800" fill="var(--ink)">Foz do Iguaçu</text><text x="${X(-54.5975)}" y="${Y(-25.5050)+28}" font-size="20" fill="var(--mute)">Brasil</text>`;
  h+=`<text x="${X(-54.5975)}" y="${by+70}" font-size="20" fill="var(--ink)" font-weight="700">Receita Federal</text><text x="${X(-54.5975)}" y="${by+94}" font-size="18" fill="var(--mute)">declare acima da cota</text>`;
  h+=`<text x="${X(-54.6190)}" y="${Y(-25.5042)}" font-size="26" font-weight="800" fill="var(--ink)">Ciudad del Este</text><text x="${X(-54.6190)}" y="${Y(-25.5042)+28}" font-size="20" fill="var(--mute)">Paraguai</text>`;
- h+=`<text x="${X(-54.6052)}" y="${Y(-25.5092)}" font-size="18" fill="var(--mute)" text-anchor="end">Aduana PY</text>`;
+ h+=`<text x="${X(-54.60567)}" y="${Y(-25.50946)+34}" font-size="18" fill="var(--mute)" text-anchor="middle" paint-order="stroke" stroke="var(--land)" stroke-width="4">Aduana PY</text>`;
  /* pinos */
  S.filter(s=>s.p&&vis(s)).forEach(s=>{
   const x=X(s.p[1]),y=Y(s.p[0]),c=s.l=="v"?"#16803c":"#c77700";
@@ -361,7 +356,7 @@ function draw(){
 /* zoom e arraste */
 const pt=(e)=>{const r=svg.getBoundingClientRect();return{x:vb.x+(e.clientX-r.left)/r.width*vb.w,y:vb.y+(e.clientY-r.top)/r.height*vb.h}};
 const zoom=(f,cx,cy)=>{const nw=Math.min(Math.max(vb.w*f,250),4000),k=nw/vb.w;cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;vb={x:cx-(cx-vb.x)*k,y:cy-(cy-vb.y)*k,w:nw,h:vb.h*k};setVB()};
-const fit=()=>{const r=svg.getBoundingClientRect(),a=(r.width||1)/(r.height||1);const n=a<1;let w=n?1100:2400,h=w/a;if(!n&&h<900){h=900;w=h*a}vb={x:(n?X(-54.6110):X(-54.6072))-w/2,y:Y(-25.5095)-h/2,w,h};setVB()};
+const fit=()=>{const r=svg.getBoundingClientRect(),a=(r.width||1)/(r.height||1);const n=a<1;let w=n?850:2300,h=w/a;if(!n&&h<1000){h=1000;w=h*a}vb={x:(n?X(-54.6085):X(-54.6060))-w/2,y:Y(-25.5110)-h/2,w,h};setVB()};
 $("zin").onclick=()=>zoom(.7);$("zout").onclick=()=>zoom(1.4);$("zreset").onclick=fit;
 svg.addEventListener("wheel",e=>{e.preventDefault();const p=pt(e);zoom(e.deltaY<0?.85:1.18,p.x,p.y)},{passive:false});
 const ptrs=new Map();let last=null,moved=0,pinch=0;
@@ -382,7 +377,7 @@ function hide(){sheet.classList.remove("on")}
 function showS(n){const s=S.find(x=>x.n==n);
  sheet.innerHTML=`<h3>${s.n}. ${esc(s.name)}</h3><span class="tag ${s.l}">${s.l=="v"?"Boa reputação":"Confira antes"}</span><span class="small">${s.o=="PDF"?"do seu PDF":"loja nova"}</span>
  <p>${esc(s.addr)}</p>${s.why?`<p>${esc(s.why)}</p>`:""}${s.warn?`<div class="warnbox">${esc(s.warn)}</div>`:""}
- <p class="small">${s.p?(s.x?"Posição conferida em fonte.":"Posição aproximada no desenho."):"Sem pino: endereço não confirmado."}</p>
+ <p class="small">${s.p?(s.x?"Posição conferida no OpenStreetMap.":"Posição aproximada."):"Sem pino: endereço não confirmado."}</p>
  <div class="row"><a class="btn go" href="${gm(s)}" target="_blank" rel="noopener">Ver no Google Maps</a><button class="btn" id="shx">Fechar</button></div>`;
  sheet.classList.add("on");$("shx").onclick=hide}
 function showR(id){const r=R.find(x=>x.id==id);
