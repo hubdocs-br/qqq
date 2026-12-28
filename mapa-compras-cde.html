@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de compras em Ciudad del Este</title>
+<meta name="claude:search" content="Mapa esquemático e interativo do microcentro de Ciudad del Este e da Ponte da Amizade, com 30 lojas marcadas por nível de confiança e áreas de risco destacadas em vermelho. Toque em um número para ver endereço, alerta e rota; filtre por categoria e marque as lojas já visitadas. Funciona sem internet, como um guia de bolso de compras na fronteira.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f1,#14171c);--card:light-dark(#ffffff,#1d2128);--ink:light-dark(#1b1d21,#eceae4);--mute:light-dark(#5b5f66,#a3a7ad);
+--land:light-dark(#efe8d8,#232830);--road:light-dark(#ffffff,#3a414c);--roadline:light-dark(#d4c9b0,#4a525e);--water:light-dark(#8fbde6,#1f4a73);
+--foz:light-dark(#e3ead9,#1f2a22);--red:#d62828;--ok:#16803c;--warn:#c77700;--line:light-dark(#e4dccb,#2d333c);--accent:#1d4e89}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{padding:20px 16px 10px;max-width:1240px;margin:auto}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800}
+h2{font-size:26px;line-height:1.1;margin:0 0 12px}
+p{margin:0 0 10px}
+.sub{color:var(--mute);max-width:70ch}
+.wrap{max-width:1240px;margin:auto;padding:0 16px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px #0003}
+#mapbox{position:relative;height:min(68vh,640px);background:var(--land);border-block:1px solid var(--line);touch-action:none;overflow:hidden}
+#map{width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
+#map:active{cursor:grabbing}
+.ctrl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
+.ctrl button,.chip,.btn{font:inherit;min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ctrl button{font-size:22px;font-weight:700;box-shadow:0 2px 6px #0002}
+.note{position:absolute;left:10px;bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:13px;color:var(--mute);max-width:calc(100% - 80px)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#sheet{position:absolute;left:10px;right:70px;top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 6px 20px #0003;display:none;max-height:calc(100% - 20px);overflow:auto;max-width:440px}
+#sheet.on{display:block}
+#sheet h3{margin:0 0 4px;font-size:20px;line-height:1.15}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin:2px 4px 6px 0;color:#fff}
+.tag.v{background:var(--ok)}.tag.a{background:var(--warn)}.tag.r{background:var(--red)}
+.small{font-size:14px;color:var(--mute)}
+.warnbox{border-left:4px solid var(--warn);padding:6px 10px;background:light-dark(#fff6e5,#2b2416);border-radius:6px;font-size:15px;margin:8px 0}
+.riskbox{border-left:4px solid var(--red);padding:6px 10px;background:light-dark(#fdecec,#2e1a1a);border-radius:6px;font-size:15px;margin:8px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:0 14px;text-decoration:none;font-weight:600}
+.btn.go{background:var(--accent);color:#fff;border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{padding:0 14px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search]{font:inherit;font-size:16px;width:100%;max-width:420px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.card h3{margin:0;font-size:18px;line-height:1.2;display:flex;gap:8px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.num.v{background:var(--ok)}.num.a{background:var(--warn)}
+.card.done{opacity:.6}
+label.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+label.chk input{width:22px;height:22px}
+.risks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.risk{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:12px;padding:12px 14px}
+.risk.m{border-left-color:var(--warn)}
+.risk h3{margin:0 0 4px;font-size:17px}
+ol.steps,ul.tips{padding-left:22px;margin:0}
+ol.steps li,ul.tips li{margin-bottom:8px;max-width:75ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.big{font-size:clamp(34px,7vw,52px);font-weight:800;line-height:1}
+.stats{display:flex;flex-wrap:wrap;gap:18px 36px;margin:14px 0 4px}
+.stats div{font-size:14px;color:var(--mute)}
+.src a{color:var(--accent);overflow-wrap:anywhere}
+.src li{margin-bottom:6px;font-size:14px}
+footer{padding:24px 16px 40px;color:var(--mute);font-size:14px;max-width:1240px;margin:auto}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media print{#mapbox{height:520px}.note,.card .row{display:none!important}.grid,.risks{display:block;columns:3;column-gap:8px}.card,.risk{display:block;margin-bottom:8px}.card{padding:10px;font-size:13px}.card h3{font-size:15px}.warnbox{font-size:12.5px}.ctrl,#sheet,.chips,input[type=search],label.chk{display:none!important}section{break-inside:auto}.card,.risk{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Mapa de compras em Ciudad del Este</h1>
+<p class="sub">30 lojas, áreas de risco e dicas. Toque num número no mapa para ver a loja. Funciona sem internet. <b>Mapa desenhado à mão, fora de escala: as posições são aproximadas.</b></p>
+<div class="legend">
+<span><i class="dot" style="background:var(--ok)"></i>Boa reputação</span>
+<span><i class="dot" style="background:var(--warn)"></i>Pouca informação — confira antes</span>
+<span><i class="dot" style="background:var(--red);border-radius:3px"></i>Área de risco</span>
+</div>
+</header>
+
+<div id="mapbox">
+<svg id="map" role="img" aria-label="Mapa esquemático do microcentro de Ciudad del Este com lojas e áreas de risco"></svg>
+<div class="ctrl">
+<button id="zin" aria-label="Aproximar">+</button>
+<button id="zout" aria-label="Afastar">−</button>
+<button id="zreset" aria-label="Ver mapa inteiro" style="font-size:15px">⤢</button>
+</div>
+<div id="sheet" role="dialog" aria-live="polite"></div>
+<div class="note">Arraste para mover. Use + e − para aproximar.</div>
+</div>
+
+<main class="wrap">
+<section>
+<div class="stats">
+<div><span class="big" style="color:var(--ok)" id="cv">0</span><br>com boa reputação</div>
+<div><span class="big" style="color:var(--warn)" id="ca">0</span><br>confira antes de comprar</div>
+<div><span class="big" style="color:var(--red)">6</span><br>áreas de risco no mapa</div>
+</div>
+<p class="small">Nenhuma loja tem segurança garantida. “Boa reputação” = loja grande, antiga e muito citada por guias, sem golpe encontrado nas notícias que pesquisei (28/12/2026).</p>
+</section>
+
+<section id="lojas">
+<h2>As 30 lojas</h2>
+<input type="search" id="q" placeholder="Procurar loja ou produto (ex.: perfume)" aria-label="Procurar loja ou produto">
+<div class="chips" id="chips"></div>
+<div class="grid" id="list"></div>
+</section>
+
+<section id="riscos">
+<h2>Onde tomar cuidado</h2>
+<p class="sub">Os 6 primeiros estão no mapa em vermelho. Os outros não têm local exato confirmado.</p>
+<div class="risks" id="risklist"></div>
+</section>
+
+<section id="dicas">
+<h2>Dicas para não cair em golpe</h2>
+<div class="two">
+<div>
+<h3>Na loja</h3>
+<ul class="tips">
+<li><b>Ignore “guias” na rua.</b> Gente que se oferece para levar você a uma loja barata é o golpe mais comum, diz a polícia de Alto Paraná.</li>
+<li><b>Pague só no caixa da loja.</b> Nunca faça Pix para vendedor, nem compre por WhatsApp para “retirar depois”. Houve casos de iPhone que nunca chegou e caixa com pedra dentro.</li>
+<li><b>Peça a nota fiscal</b> (lá se chama “factura”).</li>
+<li><b>Teste tudo antes de sair:</b> ligue o aparelho, confira o lacre e o número de série na caixa.</li>
+<li><b>Preço muito abaixo dos outros = desconfie.</b></li>
+<li><b>Camelô de rua</b> vende produto falsificado.</li>
+<li>iPhone: a revenda oficial da Apple em Ciudad del Este é a <b>iShop</b> (Shopping Paris).</li>
+</ul>
+</div>
+<div>
+<h3>Na rua e na volta</h3>
+<ul class="tips">
+<li><b>Vá cedo.</b> Muitas lojas abrem por volta das 7h e fecham entre 15h e 17h. Várias fecham no domingo.</li>
+<li><b>Não ande a pé no centro depois que as lojas fecham.</b></li>
+<li><b>Ponte a pé: só de dia</b> e com movimento. De carro, espere filas longas.</li>
+<li><b>Táxi lá não tem taxímetro</b> (o relógio que marca o preço). Combine o valor antes de entrar.</li>
+<li>Celular guardado, mochila na frente, pouco dinheiro à mostra.</li>
+<li><b>Cota: US$ 500 por pessoa</b> por terra. Acima disso, paga 50% de imposto sobre o que passar. Declare na Receita Federal, na ponte, lado brasileiro.</li>
+<li>Leve RG ou passaporte. Confirme antes qual documento é aceito.</li>
+</ul>
+</div>
+</div>
+<div class="riskbox" style="margin-top:18px"><b>Emergência:</b> no Paraguai, ligue <b>911</b>. No Brasil, <b>190</b>. Se cair em golpe, procure a Defesa do Consumidor da Prefeitura de Ciudad del Este (“Defensa del Consumidor, Municipalidad”) e a polícia (Comisaría 1ª, no centro).</div>
+</section>
+
+<section id="offline">
+<h2>Como usar sem internet</h2>
+<div class="two">
+<div>
+<h3>Este mapa</h3>
+<ol class="steps">
+<li>Abra este arquivo uma vez, com internet, no seu celular.</li>
+<li>Salve no celular: toque nos 3 pontinhos (⋮) do navegador e escolha <b>“Baixar”</b> (Android). No iPhone, toque em <b>Compartilhar</b> (quadrado com seta) e depois <b>“Salvar em Arquivos”</b>.</li>
+<li>Lá no Paraguai, abra o arquivo salvo. Tudo aparece sem internet.</li>
+<li>Se não abrir, use o PDF que mandei junto. Ele também funciona sem internet.</li>
+</ol>
+</div>
+<div>
+<h3>Rotas no Google Maps (sem internet)</h3>
+<ol class="steps">
+<li>Antes de viajar, com internet, abra o app <b>Google Maps</b>.</li>
+<li>Toque na sua foto, no canto de cima, à direita.</li>
+<li>Toque em <b>“Mapas off-line”</b>.</li>
+<li>Toque em <b>“Selecionar seu mapa”</b>.</li>
+<li>Arraste até o quadrado cobrir Foz do Iguaçu e Ciudad del Este. Toque em <b>“Baixar”</b>.</li>
+<li>Pronto: o botão “Ver no Google Maps” de cada loja vai abrir a rota.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="fontes" class="src">
+<h2>De onde vieram as informações</h2>
+<p class="small">Seu PDF (15 lojas) + pesquisa em jornais e guias. Endereços e horários mudam: confirme no Maps antes de ir.</p>
+<ul id="srclist"></ul>
+</section>
+</main>
+<footer>Feito em 28/12/2026. Guia pessoal de planejamento. Não substitui as regras oficiais da Receita Federal.</footer>
+
+<script>
+{
+/* ---------- dados ---------- */
+const S=[
+{n:1,name:"Shopping China",addr:"Av. Dr. Luis María Argaña, prédio próprio",cat:["Tecnologia","Perfumes","Casa"],l:"v",o:"PDF",p:[-25.5064,-54.6049],
+why:"Uma das 3 lojas mais citadas como confiáveis pelos guias. Prédio novo e enorme, aberto em dez/2025, perto da ponte.",
+warn:"Guias antigos dizem que ficava no 3º andar do Shopping Paris. Confira no Maps qual unidade está aberta."},
+{n:2,name:"Nissei",addr:"Av. Adrián Jara esq. Regimiento Piribebuy • Shopping Hijazi",cat:["Tecnologia","Fotografia","Perfumes"],l:"v",o:"PDF",p:[-25.5116,-54.6121],
+why:"Loja tradicional, com lojas em todo o Paraguai. Muito citada como confiável. Boa para câmeras e Apple."},
+{n:3,name:"Cellshop",addr:"Av. Carlos Antonio López, quase esq. Monseñor Rodríguez (loja principal)",cat:["Tecnologia","Perfumes","Moda"],l:"v",o:"PDF",p:[-25.5093,-54.6110],
+why:"A loja mais visitada da cidade (cerca de 10 mil clientes por dia, segundo guia). Uma das 3 mais citadas como confiáveis.",
+warn:"Seu PDF diz “Shopping Ibiza”, mas não achei esse nome. A empresa fica na Carlos Antonio López. Confirme no Maps."},
+{n:4,name:"Mega Eletrônicos",addr:"Av. Monseñor Rodríguez esq. Itá Yvaté • Ed. Sarah",cat:["Tecnologia","Áudio"],l:"v",o:"PDF",p:[-25.5101,-54.6081],
+why:"Citada por vários guias como uma das mais tradicionais e confiáveis.",warn:"Um guia diz que abre às 5h e fecha às 15h. Confirme o horário."},
+{n:5,name:"Atacado Connect",addr:"Av. Adrián Jara • Jebai Center, 3º andar",cat:["Games","Tecnologia"],l:"v",o:"PDF",p:[-25.5112,-54.6094],
+why:"Antiga “Atacado Games”, cerca de 30 anos no mercado.",
+warn:"Não confunda com a “Atacado da Fronteira”, fechada pela polícia em 01/12/2026 por suspeita de golpe."},
+{n:6,name:"Monalisa",addr:"Av. Monseñor Rodríguez, 654, esq. Carlos Antonio López",cat:["Perfumes","Moda","Luxo"],l:"v",o:"PDF",p:[-25.50996,-54.61054],x:1,
+why:"No mesmo endereço desde 1972. Uma das lojas mais tradicionais da cidade."},
+{n:7,name:"Macedonia",addr:"Av. Monseñor Rodríguez, 1018 (matriz)",cat:["Perfumes","Beleza"],l:"v",o:"PDF",p:[-25.5098,-54.6140],
+why:"Perfumaria citada pelos guias de compras."},
+{n:8,name:"New Zone",addr:"Av. Monseñor Rodríguez • Shopping del Este, último andar",cat:["Tecnologia","Beleza","Casa"],l:"v",o:"PDF",p:[-25.5098,-54.6059],
+why:"Indicada por guias e por viajantes ao lado de Nissei, Cellshop e Shopping China."},
+{n:9,name:"Madrid Center",addr:"Av. San Blás • Galeria San Blás",cat:["Tecnologia","Carro"],l:"v",o:"PDF",p:[-25.5089,-54.6100],
+why:"Mais de 30 anos, uma das maiores distribuidoras de eletrônicos, segundo guia.",
+warn:"A Av. San Blás tem galerias com golpes registrados. Confira se você entrou na Madrid Center mesmo."},
+{n:10,name:"Visãovip",addr:"Av. Adrián Jara • Shopping Lai Lai, 4º andar",cat:["Tecnologia"],l:"a",o:"PDF",p:[-25.5114,-54.6107],
+why:"Empresa registrada; guia cita bom atendimento e garantia própria.",warn:"Não achei avaliações de clientes. Compare preço e teste tudo."},
+{n:11,name:"Icompy",addr:"Av. Adrián Jara • Shopping Lai Lai, 4º andar",cat:["Tecnologia"],l:"a",o:"PDF",p:[-25.5116,-54.6103],
+warn:"Não achei avaliações nem notícias sobre esta loja. Confira antes de comprar."},
+{n:12,name:"Pionner Shop",addr:"Av. Adrián Jara esq. Piribebuy • Shopping Vendôme, 3º andar",cat:["Perfumes","Beleza"],l:"a",o:"PDF",p:[-25.5119,-54.6116],
+warn:"Não achei avaliações. Fica no Shopping Vendôme, que já teve lojas fechadas por golpe. Prefira perfumarias grandes."},
+{n:13,name:"SAX Department Store",addr:"Av. San Blás • Shopping SAX",cat:["Moda","Luxo","Perfumes"],l:"v",o:"PDF",p:[-25.5087,-54.6124],
+why:"Loja de departamento de luxo. Marcas como Tory Burch listam a SAX como ponto oficial."},
+{n:14,name:"Mobile Zone",addr:"Jebai Center, 3º andar",cat:["Celulares","Tecnologia"],l:"a",o:"PDF",p:[-25.5110,-54.6090],
+warn:"Não achei avaliações nem notícias. Para celular, prefira as lojas verdes."},
+{n:15,name:"Paris Store",addr:"Av. Luis María Argaña • Shopping Paris, 2º e 3º andar",cat:["Moda","Tecnologia","Casa"],l:"v",o:"PDF",p:[-25.5074,-54.6072],
+why:"Dentro do Shopping Paris, o shopping mais moderno da cidade."},
+{n:16,name:"iShop (revenda oficial Apple)",addr:"Shopping Paris",cat:["Celulares","Tecnologia"],l:"v",o:"Nova",p:[-25.5072,-54.6066],
+why:"Única revenda certificada “Apple Premium Reseller” do Paraguai. Melhor lugar para iPhone original."},
+{n:17,name:"Samsung (loja oficial)",addr:"Shopping Paris",cat:["Celulares","Tecnologia"],l:"v",o:"Nova",p:[-25.5077,-54.6064],
+why:"Primeira loja oficial da Samsung em Ciudad del Este, segundo a própria Samsung."},
+{n:18,name:"Casa Americana",addr:"Av. San Blás, 146",cat:["Perfumes","Moda","Casa"],l:"v",o:"Nova",p:[-25.50897,-54.60888],x:1,
+why:"Loja tradicional, citada por guias. Também tem loja no Shopping Paris.",warn:"Um guia antigo diz San Blás 811. O Google Maps mostra 146."},
+{n:19,name:"La Petisquera",addr:"Av. Monseñor Rodríguez, 810 (esq. Piribebuy)",cat:["Perfumes","Bebidas","Moda"],l:"v",o:"Nova",p:[-25.5099,-54.6121],
+why:"Perfumes, joias e bebidas finas, com adega. Citada por vários guias."},
+{n:20,name:"Shopping Paris (o shopping)",addr:"Av. Dr. Luis María Argaña, 7000 • ~300 m da aduana",cat:["Shopping","Moda","Tecnologia"],l:"v",o:"Nova",p:[-25.5076,-54.6070],
+why:"Shopping grande e moderno, com lojas oficiais (Samsung, iShop) e praça de alimentação. Ambiente mais controlado que a rua."},
+{n:21,name:"Shopping del Este (o shopping)",addr:"Av. Monseñor Rodríguez, em frente à aduana paraguaia",cat:["Shopping","Tecnologia","Perfumes"],l:"v",o:"Nova",p:[-25.5100,-54.6056],x:1,
+why:"Shopping tradicional, logo na saída da ponte. Lá dentro, prefira lojas conhecidas (New Zone, La Petisquera).",warn:"São mais de mil lojas. Nem todas são confiáveis."},
+{n:22,name:"Cellshop (unidade Shopping Paris)",addr:"Shopping Paris, 2º andar, Arena Shops",cat:["Tecnologia","Perfumes"],l:"v",o:"Nova",p:[-25.5079,-54.6075],
+why:"Mesma rede da Cellshop, dentro do Shopping Paris."},
+{n:23,name:"Casa Americana (unidade Shopping Paris)",addr:"Shopping Paris",cat:["Perfumes","Moda"],l:"v",o:"Nova",p:[-25.5070,-54.6074],
+why:"Jornais citam a Casa Americana entre as lojas famosas do Shopping Paris."},
+{n:24,name:"La Petisquera (unidade Shopping del Este)",addr:"Shopping del Este, loja 20",cat:["Perfumes","Bebidas"],l:"v",o:"Nova",p:[-25.5102,-54.6052],
+why:"Mesma rede da La Petisquera, perto da ponte."},
+{n:25,name:"Elegância Company",addr:"Ed. Victoria, Av. Adrián Jara",cat:["Perfumes","Beleza"],l:"a",o:"Nova",p:[-25.5111,-54.6082],
+why:"Rede com 7 lojas de perfume e maquiagem, citada por guias.",warn:"Existem lojas com nomes parecidos. Confira o nome exato na fachada."},
+{n:26,name:"Lai Lai Center (galeria)",addr:"Av. Adrián Jara",cat:["Tecnologia","Games"],l:"a",o:"Nova",p:[-25.5114,-54.6110],
+why:"Prédio de informática e peças de computador, bom para gamers.",warn:"Muitas lojas pequenas. Prefira Visãovip e Icompy, e teste tudo."},
+{n:27,name:"Jebai Center (galeria)",addr:"Av. Adrián Jara (alguns guias dizem Monseñor Rodríguez)",cat:["Games","Celulares","Beleza"],l:"a",o:"Nova",p:[-25.5111,-54.6097],
+why:"Onde ficam a Atacado Connect e a Mobile Zone.",warn:"Galeria com muitas lojas. Fique nas que você já pesquisou."},
+{n:28,name:"Oasis Plaza Shopping",addr:"Av. San Blás esq. Capitán Miranda • Rotonda Oasis",cat:["Shopping","Moda"],l:"a",o:"Nova",p:[-25.5082,-54.6172],
+why:"Shopping novo na entrada do microcentro. Abre 8h–18h (seg a sáb).",warn:"É novo: ainda há pouca opinião de clientes."},
+{n:29,name:"Casa Bo",addr:"Endereço não confirmado",cat:["Tecnologia"],l:"a",o:"Nova",p:null,
+why:"Citada por guia como especialista em tecnologia.",warn:"Não achei o endereço. Sem pino no mapa: peça no Maps."},
+{n:30,name:"Galeria Zuni",addr:"Endereço não confirmado",cat:["Perfumes","Bebidas"],l:"a",o:"Nova",p:null,
+why:"Tem unidade da La Petisquera, segundo guia.",warn:"Não achei o endereço. Sem pino no mapa."}
+];
+const R=[
+{id:1,name:"Ponte da Amizade a pé",lvl:"r",shape:"bridge",
+txt:"Há relatos de assalto a pedestres. Atravesse só de dia e com movimento. À noite, não atravesse a pé. Em 2026 a polícia reforçou a segurança na ponte."},
+{id:2,name:"Saída da ponte e aduana",lvl:"r",shape:"c",c:[-25.5096,-54.6048],r:120,
+txt:"Onde mais aparecem os falsos guias (“pirañitas”) e camelôs. Eles levam turistas a lojas de golpe. Não siga ninguém."},
+{id:3,name:"Galerias da Av. San Blás",lvl:"r",shape:"road",c:[-25.5084,-54.6150],
+txt:"Golpes registrados na Galeria Brasil (Paseo San Blas, 2025) e na Movi Store, no Shopping Alfonzo (2026). Lojas foram fechadas. Não sei o ponto exato: por isso a avenida toda está marcada em vermelho tracejado. Fique nas lojas da lista."},
+{id:4,name:"Rotonda Reloj",lvl:"r",shape:"c",c:[-25.5083,-54.6113],r:45,
+txt:"Rotatória da Ruta PY02 com a Av. Carlos Antonio López. Um turista foi abordado por um motociclista aqui e depois assaltado."},
+{id:5,name:"Shopping Vendôme",lvl:"m",shape:"c",c:[-25.5120,-54.6117],r:60,
+txt:"Já teve várias lojas fechadas por golpe em anos anteriores. A administração proibiu “guias” lá dentro. Fique nas lojas que você pesquisou."},
+{id:6,name:"Todo o microcentro depois das 17h",lvl:"m",shape:"area",
+txt:"As lojas fecham e as ruas esvaziam. Guias de viagem pedem para não andar a pé à noite. Use táxi com preço combinado."},
+{id:7,name:"Bairro San Rafael",lvl:"r",txt:"Turista foi levado por falsos guias e assaltado. Não aceite “passeio” com desconhecidos."},
+{id:8,name:"Shopping Internacional, 1º andar",lvl:"r",txt:"A loja “Atacado da Fronteira” foi fechada pela polícia em 01/12/2026, suspeita de golpe de cerca de R$ 1 milhão."},
+{id:9,name:"Galeria Orquídea",lvl:"m",txt:"Brasileiro denunciou golpe em loja desta galeria (2024)."},
+{id:10,name:"Calçadão central, ~2 km da ponte",lvl:"m",txt:"Jornal local relatou concentração de dependentes químicos (2023). Evite andar a pé por lá."},
+{id:11,name:"Compras por WhatsApp ou Pix",lvl:"r",txt:"Golpe frequente: paga antes e o produto nunca chega. Pague só no caixa, com o produto na mão."},
+{id:12,name:"Camelôs de rua",lvl:"m",txt:"Produtos falsificados. Não compre eletrônico na calçada."}
+];
+const SRC=[
+["Seu PDF: Guia de bolso / Ciudad del Este (28/12/2026)",""],
+["Airalo: o que vale a pena comprar no Paraguai (Cellshop, Nissei, Shopping China)","https://www.airalo.com/pt-BR/blog/o-que-vale-a-pena-comprar-no-paraguai"],
+["Viaje na Viagem: compras no Paraguai","https://www.viajenaviagem.com/destino/foz-do-iguacu/compras-no-paraguai/"],
+["Hotel Tarobá: lojas de eletrônicos (Mega, Madrid Center, Casa Bo)","https://www.hoteltarobafoz.com.br/en/lojas-de-eletronicos-no-paraguai-onde-comprar/"],
+["Hotel Tarobá: lojas de perfume (Casa Americana, Elegância, SAX)","https://www.hoteltarobafoz.com.br/en/compras-no-paraguai-lojas-para-comprar-perfumes/"],
+["Hotel Tarobá: dicas de segurança em Ciudad del Este","https://www.hoteltarobafoz.com.br/en/vai-comprar-no-paraguai-dicas-para-ir-a-ciudad-del-este-seguranca/"],
+["Samsung: primeira loja oficial em Ciudad del Este, no Shopping Paris","https://news.samsung.com/latin/samsung-paraguay-abre-su-primera-tienda-oficial-en-ciudad-del-este-en-el-shopping-paris"],
+["ABC Color: iShop, revenda Apple Premium","https://www.abc.com.py/empresariales/2022/11/26/ishop-propone-la-mejor-experiencia-de-compras-de-productos-apple/"],
+["Prensa Mercosur: Shopping China abre novo complexo (dez/2025)","https://prensamercosur.org/2025/12/10/shopping-china-abre-sus-puertas-en-nuevo-complejo-comercial/"],
+["La Nación: loja fechada por golpe de ~R$ 1 milhão (01/12/2026)","https://www.lanacion.com.py/pais/2026/12/01/comercio-cde-clausuran-local-por-supuesta-estafa-a-compristas-que-ronda-1-millon-de-reales/"],
+["Última Hora: aumentam golpes contra turistas brasileiros","https://www.ultimahora.com/aumentan-estafas-turistas-brasilenos-ciudad-del-este-n3054676.html"],
+["Última Hora: falsos guias assaltam turista","https://www.ultimahora.com/se-hacen-pasar-por-guias-y-asaltan-a-turista-norteamericano-en-ciudad-del-este"],
+["Última Hora: turistas recuperam dinheiro (Movi Store, Shopping Alfonzo)","https://www.ultimahora.com/turistas-brasilenos-recuperan-dinero-tras-denunciar-a-una-tienda-en-ciudad-del-este"],
+["Diário do Comércio: lojas fechadas após fraude (Galeria Brasil, 2025)","https://diariodocomercio.com.br/mix/lojas-famosas-sao-fechadas-no-paraguai-apos-fraude-contra-brasileiros-e-argentinos/"],
+["CDE Hot: falsos guias proibidos no Shopping Vendôme","https://www.cdehot.com.py/noticia/ciudad-del-este/supuestos-guias-de-turismo-ya-no-podran-ingresar-al-shopping-vendome"],
+["La Nación: golpe na Galeria Orquídea (2024)","https://www.lanacion.com.py/pais/2024/06/04/brasileno-denuncio-que-fue-estafado-por-g-80-millones-en-galeria-orquidea-de-cde/"],
+["ABC Color: dependentes químicos no centro (2023)","https://www.abc.com.py/este/2023/09/21/adictos-generan-temor-a-turistas-y-pobladores-de-ciudad-del-este/"],
+["Última Hora: Oasis Plaza Shopping","https://www.ultimahora.com/se-inaugura-oasis-plaza-shopping-en-emblematico-punto-de-cde"],
+["Google Maps: Casa Americana, Av. San Blás 146","https://www.google.com/maps/place/Casa+Americana,+Av.+San+Bl%C3%A1s+146,+Cd.+del+Este+7000,+Paraguay/@-25.5089699,-54.6088785,16z"],
+["Wikipedia: Ponte da Amizade (coordenadas)","https://en.wikipedia.org/wiki/Friendship_Bridge_(Brazil%E2%80%93Paraguay)"]
+];
+
+/* ---------- utilidades ---------- */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const X=lng=>(lng+54.6200)*100000, Y=lat=>(-25.5030-lat)*100000;
+const gm=s=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.name.replace(/\s*\(.*\)/,"")+", "+s.addr+", Ciudad del Este, Paraguay");
+let done={};try{done=JSON.parse(localStorage.getItem("cde-visitadas")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("cde-visitadas",JSON.stringify(done))}catch(e){}};
+
+/* ---------- mapa ---------- */
+const svg=$("map"),NS="http://www.w3.org/2000/svg";
+const full={x:0,y:0,w:2400,h:1000};let vb={...full};
+const setVB=()=>svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+const line=(pts)=>pts.map(([la,ln])=>`${X(ln).toFixed(0)},${Y(la).toFixed(0)}`).join(" ");
+const roads=[
+{n:"Av. San Blás / Ruta PY02",w:22,pts:[[-25.5094,-54.6040],[-25.5089,-54.6089],[-25.5086,-54.6130],[-25.5082,-54.6172],[-25.5079,-54.6200]],lab:[-25.5079,-54.6150]},
+{n:"Av. Monseñor Rodríguez",w:18,pts:[[-25.5099,-54.6042],[-25.5100,-54.6081],[-25.50996,-54.61054],[-25.5099,-54.6140],[-25.5098,-54.6180]],lab:[-25.5103,-54.6160]},
+{n:"Av. Adrián Jara",w:16,pts:[[-25.5108,-54.6060],[-25.5111,-54.6090],[-25.5116,-54.6121],[-25.5119,-54.6170]],lab:[-25.5123,-54.6150]},
+{n:"Av. Luis María Argaña",w:18,pts:[[-25.5092,-54.6044],[-25.5078,-54.6060],[-25.5068,-54.6085],[-25.5050,-54.6120]],lab:[-25.5052,-54.6100]},
+{n:"Av. Carlos A. López",w:12,pts:[[-25.5078,-54.6112],[-25.5085,-54.6110],[-25.50996,-54.61054],[-25.5125,-54.6100]],lab:null},
+{n:"Reg. Piribebuy",w:10,pts:[[-25.5090,-54.6123],[-25.5099,-54.6121],[-25.5116,-54.6121],[-25.5128,-54.6120]],lab:null},
+{n:"Itá Yvaté",w:10,pts:[[-25.5090,-54.6083],[-25.5100,-54.6081],[-25.5124,-54.6079]],lab:null}
+];
+function draw(){
+ let h=`<defs><pattern id="hat" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#d62828" opacity=".18"/><line x1="0" y1="0" x2="0" y2="14" stroke="#d62828" stroke-width="5" opacity=".45"/></pattern></defs>`;
+ h+=`<rect x="-3000" y="-3000" width="9000" height="7000" fill="var(--land)"/>`;
+ /* Brasil (Foz) */
+ h+=`<rect x="${X(-54.5986)}" y="-3000" width="6000" height="7000" fill="var(--foz)"/>`;
+ /* rio Paraná */
+ h+=`<path d="M${X(-54.6034)},-3000 C${X(-54.6040)},300 ${X(-54.6032)},700 ${X(-54.6038)},4000 L${X(-54.5982)},4000 C${X(-54.5986)},700 ${X(-54.5990)},300 ${X(-54.5986)},-3000Z" fill="var(--water)"/>`;
+ h+=`<text x="${X(-54.6011)}" y="${Y(-25.5040)}" text-anchor="middle" font-size="34" font-style="italic" fill="#fff" opacity=".9" transform="rotate(90 ${X(-54.6011)} ${Y(-25.5040)})">Rio Paraná</text>`;
+ /* zona microcentro à noite */
+ h+=`<path d="M${X(-54.6045)},${Y(-25.5060)} L${X(-54.6185)},${Y(-25.5068)} L${X(-54.6185)},${Y(-25.5132)} L${X(-54.6045)},${Y(-25.5118)}Z" fill="none" stroke="var(--warn)" stroke-width="5" stroke-dasharray="18 12"/>`;
+ h+=`<text x="${X(-54.6183)}" y="${Y(-25.5128)}" font-size="22" fill="var(--warn)" font-weight="700">Microcentro: evite a pé após 17h</text>`;
+ /* ruas */
+ roads.forEach(r=>{h+=`<polyline points="${line(r.pts)}" fill="none" stroke="var(--roadline)" stroke-width="${r.w+6}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${line(r.pts)}" fill="none" stroke="var(--road)" stroke-width="${r.w}" stroke-linecap="round" stroke-linejoin="round"/>`});
+ roads.forEach(r=>{if(r.lab)h+=`<text x="${X(r.lab[1])}" y="${Y(r.lab[0])}" font-size="22" fill="var(--mute)" font-weight="600">${esc(r.n)}</text>`});
+ [["Carlos A. López",-25.5126,-54.6099],["Piribebuy",-25.5130,-54.6128],["Itá Yvaté",-25.5126,-54.6085]].forEach(([t,la,ln])=>{h+=`<text x="${X(ln)}" y="${Y(la)}" font-size="18" fill="var(--mute)" text-anchor="middle" transform="rotate(-80 ${X(ln)} ${Y(la)})">${t}</text>`});
+ /* ponte */
+ const by=Y(-25.50958);
+ h+=`<rect x="${X(-54.6040)}" y="${by-14}" width="${X(-54.5982)-X(-54.6040)}" height="28" fill="var(--road)" stroke="var(--roadline)" stroke-width="4"/>`;
+ h+=`<text x="${X(-54.6011)}" y="${by-26}" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">Ponte da Amizade</text>`;
+ /* zonas de risco */
+ R.filter(r=>r.shape).forEach(r=>{
+  const col=r.lvl=="r"?"var(--red)":"var(--warn)";
+  if(r.shape=="bridge")h+=`<rect class="rz" data-r="${r.id}" x="${X(-54.6040)}" y="${by-34}" width="${X(-54.5982)-X(-54.6040)}" height="68" fill="url(#hat)" stroke="${col}" stroke-width="4"/>`;
+  if(r.shape=="road")h+=`<polyline class="rz" data-r="${r.id}" points="${line(roads[0].pts)}" fill="none" stroke="#d62828" stroke-width="10" stroke-dasharray="20 14" opacity=".8"/>`;
+  if(r.shape=="c")h+=`<circle class="rz" data-r="${r.id}" cx="${X(r.c[1])}" cy="${Y(r.c[0])}" r="${r.r}" fill="${r.lvl=="r"?"url(#hat)":"rgba(199,119,0,.18)"}" stroke="${col}" stroke-width="4"/>`;
+ });
+ R.filter(r=>r.shape&&r.shape!="area").forEach(r=>{
+  const [la,ln]=r.shape=="bridge"?[-25.50958,-54.6011]:r.c, oy=r.shape=="bridge"?70:r.shape=="road"?-14:-(r.r+4);
+  h+=`<g class="rz" data-r="${r.id}" style="cursor:pointer"><rect x="${X(ln)-20}" y="${Y(la)+oy-30}" width="40" height="40" rx="8" fill="${r.lvl=="r"?"#d62828":"#c77700"}"/><text x="${X(ln)}" y="${Y(la)+oy-3}" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">!</text></g>`;
+ });
+ /* lugares */
+ h+=`<text x="${X(-54.5975)}" y="${Y(-25.5050)}" font-size="26" font-weight="800" fill="var(--ink)">Foz do Iguaçu</text><text x="${X(-54.5975)}" y="${Y(-25.5050)+28}" font-size="20" fill="var(--mute)">Brasil</text>`;
+ h+=`<text x="${X(-54.5975)}" y="${by+70}" font-size="20" fill="var(--ink)" font-weight="700">Receita Federal</text><text x="${X(-54.5975)}" y="${by+94}" font-size="18" fill="var(--mute)">declare acima da cota</text>`;
+ h+=`<text x="${X(-54.6190)}" y="${Y(-25.5042)}" font-size="26" font-weight="800" fill="var(--ink)">Ciudad del Este</text><text x="${X(-54.6190)}" y="${Y(-25.5042)+28}" font-size="20" fill="var(--mute)">Paraguai</text>`;
+ h+=`<text x="${X(-54.6052)}" y="${Y(-25.5092)}" font-size="18" fill="var(--mute)" text-anchor="end">Aduana PY</text>`;
+ /* pinos */
+ S.filter(s=>s.p&&vis(s)).forEach(s=>{
+  const x=X(s.p[1]),y=Y(s.p[0]),c=s.l=="v"?"#16803c":"#c77700";
+  h+=`<g class="pin" data-n="${s.n}" style="cursor:pointer" opacity="${done[s.n]?.55:1}"><circle cx="${x}" cy="${y}" r="21" fill="${c}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${s.n}</text></g>`;
+ });
+ svg.innerHTML=h;setVB();
+}
+/* zoom e arraste */
+const pt=(e)=>{const r=svg.getBoundingClientRect();return{x:vb.x+(e.clientX-r.left)/r.width*vb.w,y:vb.y+(e.clientY-r.top)/r.height*vb.h}};
+const zoom=(f,cx,cy)=>{const nw=Math.min(Math.max(vb.w*f,250),4000),k=nw/vb.w;cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;vb={x:cx-(cx-vb.x)*k,y:cy-(cy-vb.y)*k,w:nw,h:vb.h*k};setVB()};
+const fit=()=>{const r=svg.getBoundingClientRect(),a=(r.width||1)/(r.height||1);const n=a<1;let w=n?1100:2400,h=w/a;if(!n&&h<900){h=900;w=h*a}vb={x:(n?X(-54.6110):X(-54.6072))-w/2,y:Y(-25.5095)-h/2,w,h};setVB()};
+$("zin").onclick=()=>zoom(.7);$("zout").onclick=()=>zoom(1.4);$("zreset").onclick=fit;
+svg.addEventListener("wheel",e=>{e.preventDefault();const p=pt(e);zoom(e.deltaY<0?.85:1.18,p.x,p.y)},{passive:false});
+const ptrs=new Map();let last=null,moved=0,pinch=0;
+svg.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,e);svg.setPointerCapture(e.pointerId);moved=0;last={x:e.clientX,y:e.clientY};pinch=0});
+svg.addEventListener("pointermove",e=>{
+ if(!ptrs.has(e.pointerId))return;const r=svg.getBoundingClientRect();
+ if(ptrs.size==2){const [a,b]=[...ptrs.values()];const d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);ptrs.set(e.pointerId,e);const [c,d]=[...ptrs.values()];const d1=Math.hypot(c.clientX-d.clientX,c.clientY-d.clientY);
+  if(d0&&d1){const m=pt({clientX:(c.clientX+d.clientX)/2,clientY:(c.clientY+d.clientY)/2});zoom(d0/d1,m.x,m.y)}moved=99;return}
+ ptrs.set(e.pointerId,e);const dx=e.clientX-last.x,dy=e.clientY-last.y;moved+=Math.abs(dx)+Math.abs(dy);
+ vb.x-=dx/r.width*vb.w;vb.y-=dy/r.height*vb.h;last={x:e.clientX,y:e.clientY};setVB()});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size==1){const o=[...ptrs.values()][0];last={x:o.clientX,y:o.clientY}}};
+svg.addEventListener("pointerup",e=>{up(e);if(moved<8){const t=document.elementFromPoint(e.clientX,e.clientY);const g=t&&t.closest(".pin,.rz");if(g){g.dataset.n?showS(+g.dataset.n):showR(+g.dataset.r)}else hide()}});
+svg.addEventListener("pointercancel",up);
+
+/* ---------- ficha ---------- */
+const sheet=$("sheet");
+function hide(){sheet.classList.remove("on")}
+function showS(n){const s=S.find(x=>x.n==n);
+ sheet.innerHTML=`<h3>${s.n}. ${esc(s.name)}</h3><span class="tag ${s.l}">${s.l=="v"?"Boa reputação":"Confira antes"}</span><span class="small">${s.o=="PDF"?"do seu PDF":"loja nova"}</span>
+ <p>${esc(s.addr)}</p>${s.why?`<p>${esc(s.why)}</p>`:""}${s.warn?`<div class="warnbox">${esc(s.warn)}</div>`:""}
+ <p class="small">${s.p?(s.x?"Posição conferida em fonte.":"Posição aproximada no desenho."):"Sem pino: endereço não confirmado."}</p>
+ <div class="row"><a class="btn go" href="${gm(s)}" target="_blank" rel="noopener">Ver no Google Maps</a><button class="btn" id="shx">Fechar</button></div>`;
+ sheet.classList.add("on");$("shx").onclick=hide}
+function showR(id){const r=R.find(x=>x.id==id);
+ sheet.innerHTML=`<h3>${esc(r.name)}</h3><span class="tag ${r.lvl=="r"?"r":"a"}">${r.lvl=="r"?"Risco alto":"Atenção"}</span><p>${esc(r.txt)}</p><div class="row"><button class="btn" id="shx">Fechar</button></div>`;
+ sheet.classList.add("on");$("shx").onclick=hide}
+
+/* ---------- lista ---------- */
+const cats=["Todas","Boa reputação","Confira antes","Celulares","Tecnologia","Perfumes","Beleza","Moda","Games","Bebidas","Shopping","Visitadas"];
+let cur="Todas",q="";
+function vis(s){
+ const t=(s.name+" "+s.addr+" "+s.cat.join(" ")).toLowerCase();
+ if(q&&!t.includes(q))return false;
+ if(cur=="Todas")return true;if(cur=="Boa reputação")return s.l=="v";if(cur=="Confira antes")return s.l=="a";if(cur=="Visitadas")return !!done[s.n];
+ return s.cat.includes(cur)}
+function chips(){$("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function list(){
+ const L=S.filter(vis);
+ $("list").innerHTML=L.length?L.map(s=>`<div class="card${done[s.n]?" done":""}"><h3><span class="num ${s.l}">${s.n}</span><span>${esc(s.name)}</span></h3>
+ <span class="small">${esc(s.cat.join(" · "))} · ${s.o=="PDF"?"do seu PDF":"nova"}</span><p style="margin:4px 0">${esc(s.addr)}</p>
+ ${s.why?`<p style="margin:0 0 4px;font-size:15px">${esc(s.why)}</p>`:""}${s.warn?`<div class="warnbox">${esc(s.warn)}</div>`:""}
+ <div class="row">${s.p?`<button class="btn" data-show="${s.n}">Mostrar no mapa</button>`:""}<a class="btn go" href="${gm(s)}" target="_blank" rel="noopener">Google Maps</a></div>
+ <label class="chk"><input type="checkbox" id="v${s.n}" data-v="${s.n}" ${done[s.n]?"checked":""}> Já visitei</label></div>`).join(""):`<p>Nenhuma loja encontrada.</p>`;
+ draw()}
+$("chips").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;chips();list()};
+$("q").oninput=e=>{q=e.target.value.trim().toLowerCase();list()};
+$("list").onclick=e=>{const b=e.target.closest("[data-show]");if(!b)return;const s=S.find(x=>x.n==b.dataset.show);
+ const a=vb.h/vb.w,nar=$("mapbox").clientWidth<700;vb={x:X(s.p[1])-350,y:0,w:700,h:700*a};vb.y=Y(s.p[0])-vb.h*(nar?.72:.5);if(!nar)vb.x=X(s.p[1])-vb.w*.62;setVB();showS(s.n);$("mapbox").scrollIntoView({behavior:"smooth",block:"start"})};
+$("list").onchange=e=>{const c=e.target.closest("[data-v]");if(!c)return;if(c.checked)done[c.dataset.v]=1;else delete done[c.dataset.v];save();list()};
+
+$("risklist").innerHTML=R.map(r=>`<div class="risk${r.lvl=="r"?"":" m"}"><h3>${r.shape?`<span style="color:var(--red)">No mapa · </span>`:""}${esc(r.name)}</h3><p style="margin:0;font-size:15px">${esc(r.txt)}</p></div>`).join("");
+$("srclist").innerHTML=SRC.map(([t,u])=>`<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</li>`).join("");
+$("cv").textContent=S.filter(s=>s.l=="v").length;$("ca").textContent=S.filter(s=>s.l=="a").length;
+chips();list();fit();
+let lw=0;const ro=new ResizeObserver(()=>{const w=$("mapbox").clientWidth;if(w!==lw){lw=w;fit()}});ro.observe($("mapbox"));
+}
+</script>
+</body>
+</html>
